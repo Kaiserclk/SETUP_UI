@@ -1,0 +1,63 @@
+{
+    "ROBOT_TYPE": "ROSMASTER M1Pro",
+    "FIRST_SETUP": "false",
+    "Vision_API_KEY": "sk-f4b28ceb5fd54f14ad9311bb4754531e",
+    "Vision_BASE_URL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "Vision_MODEL": "qwen-vl-max",
+    "language": "zh",
+    "linear_velocity_scale": 0.9894,
+    "angular_velocity_scale": 1.0,
+    "ros_namespace": "",
+    "device": {
+        "machine": {
+            "type": "OrinNano",
+            "type_list": ["OrinNano", "OrinNx","RaspberryPi5","RDKX5"]
+        },
+        "camera": {
+            "type": "usb",
+            "type_list": ["nuwa", "usb"],
+            "port": "/dev/video0",
+            "port_list": { "usb": "/dev/video0", "tmini": "/dev/lidar" }
+        },
+        "lidar": {
+            "type": "c1",
+            "type_list": ["c1", "tmini"],
+            "port": "/dev/rplidar",
+            "port_list": { "c1": "/dev/rplidar", "tmini": "/dev/lidar" }
+        },
+        "voice_moudle": {
+            "port": "/dev/myspeech"
+        },
+        "base_board": {
+            "port": "/dev/myserial"
+        }
+    },
+
+    "dify_setting": {
+        "api_key": "app-BE9x2MYi9CDsWJuzKbiXaWPk",
+        "base_url": "http://localhost/v1",
+        "dify_language": "zh",
+        "app_list": {
+            "zh": "app-XRi6Aks3gEuEU6k4K6Rl2oQW",
+            "en": "app-XRi6Aks3gEuEU6k4K6Rl2oQW"
+        },
+        "aliyun": {
+            "api_key": "sk-f4b28ceb5fd54f14ad9311bb4754531e",
+            "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        },
+        "asr": {
+            "online": true,
+            "supplier": "aliyun",
+            "supplier_list": ["aliyun", "xunfei"],
+            "model": "paraformer-realtime-v2"
+        },
+        "tts": {
+            "online": true,
+            "supplier": "aliyun",
+            "supplier_list": ["aliyun", "xunfei"],
+            "model": "cosyvoice-v2",
+            "voice_tone": "longwan_v2"
+        }
+    },
+    "System_Image_Version": "NVMe NO.41, Version: 1.0.1, Released 20251223"
+}

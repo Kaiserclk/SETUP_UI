@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MiSans 字体 — 本地自托管，用于首页主/副标题（参考 SU7 官网字重） */
+@font-face {
+  font-family: "MiSans";
+  src: url("/fonts/MiSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
+  src: url("/fonts/MiSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply border-border-subtle;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-medium rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-strong;
+  }
+}
+
+@layer components {
+  /* 玻璃面板效果 */
+  .glass-panel {
+    @apply bg-bg-glass backdrop-blur-xl border border-border-subtle rounded-2xl;
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+  }
+
+  .glass-panel-strong {
+    @apply bg-bg-surface/80 backdrop-blur-2xl border border-border-medium rounded-2xl;
+  }
+
+  /* 主按钮 */
+  .btn-primary {
+    @apply px-8 py-3 rounded-xl font-medium text-black transition-all duration-300 ease-out-expo;
+    background: linear-gradient(135deg, #f5a623 0%, #ff8c1a 100%);
+    box-shadow:
+      0 4px 20px rgba(245, 166, 35, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #ffc14d 0%, #ffa040 100%);
+    box-shadow:
+      0 6px 30px rgba(245, 166, 35, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0px);
+    box-shadow:
+      0 2px 10px rgba(245, 166, 35, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* 次要按钮 */
+  .btn-secondary {
+    @apply px-8 py-3 rounded-xl font-medium text-text-secondary transition-all duration-300 ease-out-expo;
+    @apply border border-border-medium bg-transparent;
+  }
+  .btn-secondary:hover {
+    @apply text-text-primary border-border-strong bg-white/5;
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active {
+    transform: translateY(0px);
+  }
+
+  /* 文本渐变 */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #f5f5f7 0%, #a1a1aa 100%);
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #f5a623 0%, #ff8c1a 100%);
+  }
+}
+
+@layer utilities {
+  /* 发光效果 */
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(245, 166, 35, 0.25);
+  }
+  .glow-success {
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+  }
+
+  /* 选中发光边框 */
+  .ring-selected {
+    box-shadow:
+      0 0 0 2px rgba(245, 166, 35, 0.8),
+      0 0 30px rgba(245, 166, 35, 0.25),
+      inset 0 0 20px rgba(245, 166, 35, 0.05);
+  }
+
+  /* 网格背景 */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* 径向渐变背景 */
+  .bg-radial-glow {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(245, 166, 35, 0.05) 0%,
+      transparent 70%
+    );
+  }
+
+  /* 动画辅助类 */
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 防止 canvas 获焦时的 outline */
+canvas:focus {
+  outline: none;
+}

@@ -1,0 +1,100 @@
+{
+  "lidars": [
+    {
+      "id": "c1",
+      "name": "RPLIDAR C1",
+      "brand": "Slamtec 思岚",
+      "description": "2D 激光雷达，360°全向扫描，10米测距范围",
+      "modelPath": "/models/C1_lidar.glb",
+      "previewPath": "/previews/C1_preview.png",
+      "port": "/dev/rplidar",
+      "specs": [
+        { "label": "扫描范围", "value": "360°" },
+        { "label": "测距距离", "value": "10 m" },
+        { "label": "采样率", "value": "5,000 pts/s" },
+        { "label": "角分辨率", "value": "0.8°" }
+      ]
+    },
+    {
+      "id": "tmini",
+      "name": "T-mini Plus",
+      "brand": "3DENT",
+      "description": "固态激光雷达，360°扫描，70米测距范围",
+      "modelPath": "/models/T-mini_Plus.glb",
+      "previewPath": "/previews/T-mini_Plus_preview.png",
+      "port": "/dev/lidar",
+      "specs": [
+        { "label": "扫描范围", "value": "360°" },
+        { "label": "测距距离", "value": "70 m" },
+        { "label": "采样率", "value": "20,000 pts/s" },
+        { "label": "线数", "value": "16 线" }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "id": "nuwa",
+      "name": "NUWA HP60C",
+      "brand": "AnshiJiang 安思疆",
+      "description": "3D 结构光深度相机，60fps实时感知",
+      "modelPath": "/models/NUWA-HP60C.glb",
+      "previewPath": "/previews/NUWA-HP60C_preview.png",
+      "port": "/dev/video0",
+      "specs": [
+        { "label": "分辨率", "value": "1280×800" },
+        { "label": "帧率", "value": "60 fps" },
+        { "label": "深度范围", "value": "0.3 - 2.0 m" },
+        { "label": "视场角", "value": "65°" }
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "USB Camera",
+      "brand": "Generic",
+      "description": "200万像素高清 USB 相机",
+      "modelPath": "/models/usb_camera.glb",
+      "previewPath": "/previews/usb_camera_preview.png",
+      "port": "/dev/video0",
+      "specs": [
+        { "label": "分辨率", "value": "1920×1080" },
+        { "label": "像素", "value": "200 万" },
+        { "label": "接口", "value": "USB 2.0" },
+        { "label": "帧率", "value": "30 fps" }
+      ]
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_module",
+      "name": "Voice Module",
+      "brand": "ROSMASTER",
+      "description": "远场语音交互模块，支持语音唤醒、在线/离线语音识别与语音播报",
+      "modelPath": "/models/VoiceModule.glb",
+      "previewPath": "/previews/VoiceModule_preview.png",
+      "port": "/dev/myspeech",
+      "specs": [
+        { "label": "唤醒距离", "value": "≤5 m" },
+        { "label": "麦克风阵列", "value": "4 麦环阵" },
+        { "label": "接口", "value": "USB" },
+        { "label": "放声", "value": "内置扬声器" }
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "base_board",
+      "name": "Base Board",
+      "brand": "ROSMASTER",
+      "description": "底盘控制核心板，负责底盘电机与机械臂驱动控制，实时提供 IMU 姿态与编码器数据",
+      "modelPath": "/models/BaseBoard.glb",
+      "previewPath": "/previews/BaseBoard_preview.png",
+      "port": "/dev/myserial",
+      "specs": [
+        { "label": "驱动控制", "value": "底盘 · 机械臂" },
+        { "label": "IMU", "value": "100 Hz" },
+        { "label": "编码器", "value": "4 通道" },
+        { "label": "接口", "value": "UART" }
+      ]
+    }
+  ]
+}

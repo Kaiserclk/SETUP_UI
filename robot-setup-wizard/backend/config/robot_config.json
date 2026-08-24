@@ -1,0 +1,51 @@
+{
+  "ROBOT_TYPE": "ROSMASTER M1Pro",
+  "FIRST_SETUP": "true",
+  "language": "zh",
+  "linear_velocity_scale": 0.9894,
+  "angular_velocity_scale": 1.0,
+  "ros_namespace": "",
+  "device": {
+    "machine": {
+      "type": "OrinNano",
+      "type_list": [
+        "OrinNano",
+        "OrinNx",
+        "RaspberryPi5",
+        "RDKX5"
+      ]
+    },
+    "camera": {
+      "type": "nuwa",
+      "type_list": [
+        "nuwa",
+        "usb"
+      ],
+      "port": "/dev/video0",
+      "port_list": {
+        "nuwa": "/dev/video0",
+        "usb": "/dev/video0"
+      }
+    },
+    "lidar": {
+      "type": "c1",
+      "type_list": [
+        "c1",
+        "tmini"
+      ],
+      "port": "/dev/rplidar",
+      "port_list": {
+        "c1": "/dev/rplidar",
+        "tmini": "/dev/lidar"
+      }
+    },
+    "voice_moudle": {
+      "port": "/dev/myspeech",
+      "type": "voice_module"
+    },
+    "base_board": {
+      "port": "/dev/myserial"
+    }
+  },
+  "System_Image_Version": "NVMe NO.41, Version: 1.0.1, Released 20251223"
+}
