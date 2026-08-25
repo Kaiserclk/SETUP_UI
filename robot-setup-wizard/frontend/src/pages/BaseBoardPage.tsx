@@ -51,6 +51,7 @@ export function BaseBoardPage() {
         }}
         eyebrow={t("controlBoardEyebrow")}
         prompt={t("controlBoardPrompt")}
+        cameraElevation={0.55}
       />
     </div>
   );

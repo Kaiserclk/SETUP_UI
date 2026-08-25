@@ -11,7 +11,6 @@ import { ErrorDisplay } from "@/components/ErrorDisplay";
 import { WelcomePage } from "@/pages/WelcomePage";
 import { LidarPage } from "@/pages/LidarPage";
 import { CameraPage } from "@/pages/CameraPage";
-import { BoardPage } from "@/pages/BoardPage";
 import { BaseBoardPage } from "@/pages/BaseBoardPage";
 import { VoicePage } from "@/pages/VoicePage";
 import { ConfirmPage } from "@/pages/ConfirmPage";
@@ -47,8 +46,6 @@ function renderStep(step: WizardStep) {
       return <LidarPage />;
     case "CAMERA_SELECTION":
       return <CameraPage />;
-    case "MACHINE":
-      return <BoardPage />;
     case "BASE_BOARD":
       return <BaseBoardPage />;
     case "VOICE_SELECTION":
@@ -78,6 +75,7 @@ function App() {
   const setError = useWizardStore((s) => s.setError);
   const setLoading = useWizardStore((s) => s.setLoading);
   const selectedLidarId = useWizardStore((s) => s.selectedLidarId);
+  const robotType = useWizardStore((s) => s.robotType);
   const t = useT();
 
   const reduced = prefersReducedMotion();
@@ -98,11 +96,6 @@ function App() {
       setRobotConfig(config);
       setRobotType(robotInfo.robotType);
       setInitialized(status.initialized);
-
-      // 如果已经初始化过，直接跳到完成页
-      if (status.initialized) {
-        useWizardStore.setState({ step: "COMPLETE" });
-      }
 
       setDataLoaded(true);
     } catch (err) {
@@ -130,6 +123,11 @@ function App() {
     }
   }, [dataLoaded, loadData]);
 
+  /** 浏览器标签标题随机型切换 */
+  useEffect(() => {
+    document.title = `${robotType} — 机器人初始化配置`;
+  }, [robotType]);
+
   /** 键盘导航 */
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -140,8 +138,8 @@ function App() {
       const currentIdx = STEP_ORDER.indexOf(step);
       if (currentIdx < 0) return;
 
-      if (e.key === "ArrowRight" || e.key === "Enter") {
-        // CONFIRM 页由页面自身处理 Enter / →（保存并前进）
+      if (e.key === "ArrowRight") {
+        // CONFIRM 页由页面自身处理 →（保存并前进）
         if (step === "CONFIRM") return;
         // LIDAR_SELECTION 页需要选中后才能下一步
         if (step === "LIDAR_SELECTION" && !selectedLidarId) return;

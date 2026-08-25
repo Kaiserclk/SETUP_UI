@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
-import { ModelViewer } from "@/components/ModelViewer";
 import { useWizardStore } from "@/store/wizardStore";
 import { useLangStore, useT } from "@/i18n";
 import { prefersReducedMotion } from "@/utils/performance";
+
+/** 根据机器人型号选择产品图片（A1 系列 → A1Pro，其余 → M1Pro） */
+function robotImageOf(robotType: string): string {
+  return /a1/i.test(robotType) ? "/models/ROSMASTERA1PRO.webp" : "/models/ROSMASTERM1PRO.webp";
+}
 
 export function WelcomePage() {
   const robotType = useWizardStore((s) => s.robotType);
@@ -22,24 +26,30 @@ export function WelcomePage() {
         initial={reduced ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col items-center pt-40 flex-shrink-0"
+        className="flex flex-col items-center pt-10 flex-shrink-0"
       >
-        <h1 className="font-misans text-4xl md:text-[60px] font-bold text-white uppercase tracking-[0.05em] leading-none">
+        <h1 className="font-misans text-4xl md:text-[70px] font-bold text-white uppercase tracking-[0.2em] leading-none">
           {robotType}
         </h1>
-        <p className="mt-4 font-misans text-[15px] md:text-[18px] font-normal text-text-secondary/80 tracking-[0.4em]">
+        <p className="mt-4 font-misans text-[15px] md:text-[27px] font-semibold text-accent tracking-[0.4em]">
           {t("welcomeSubtitle")}
+        </p>
+        <p className="mt-3 max-w-3xl text-center font-misans text-[15px] md:text-[14px] font-normal text-text-secondary/80 tracking-[0.2em]">
+          {t("welcomeHint").replace("{name}", robotType)}
         </p>
       </motion.div>
 
-      {/* 3D 汽车模型 — 临时开源模型，autoFit 默认最大且完整显示 */}
-      <div className="flex-1 w-full min-h-0 max-w-6xl">
-        <ModelViewer
-          modelPath="/models/car.glb"
-          className="w-full h-full"
-          autoRotate={true}
-          targetSize={2.6}
-          autoFit={true}
+      {/* 产品图片 — 透明底渲染图，随机器人型号切换 */}
+      <div className="flex-1 w-full min-h-0 max-w-6xl flex items-center justify-center">
+        <motion.img
+          key={robotImageOf(robotType)}
+          src={robotImageOf(robotType)}
+          alt={robotType}
+          initial={reduced ? false : { opacity: 0, y: 16, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="h-[80%] w-auto max-w-full object-contain select-none pointer-events-none -mt-12"
+          draggable={false}
         />
       </div>
 

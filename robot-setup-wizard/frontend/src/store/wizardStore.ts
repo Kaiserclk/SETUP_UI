@@ -11,7 +11,6 @@ export const STEP_ORDER: WizardStep[] = [
   "WELCOME",
   "LIDAR_SELECTION",
   "CAMERA_SELECTION",
-  "MACHINE",
   "BASE_BOARD",
   "VOICE_SELECTION",
   "CONFIRM",

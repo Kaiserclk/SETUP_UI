@@ -41,6 +41,8 @@ export function LidarPage() {
         onSelect={selectLidar}
         eyebrow={t("lidarEyebrow")}
         prompt={t("selectLidar")}
+        fitMargin={1.8}
+        cameraElevation={0.55}
       />
     </div>
   );

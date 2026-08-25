@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { RobotPlaceholder } from "@/components/RobotPlaceholder";
 import { useWizardStore } from "@/store/wizardStore";
-import { useT } from "@/i18n";
+import { useT, useLangStore } from "@/i18n";
 import { prefersReducedMotion } from "@/utils/performance";
 
 export function CompletePage() {
@@ -11,6 +11,7 @@ export function CompletePage() {
   const reset = useWizardStore((s) => s.reset);
   const reduced = prefersReducedMotion();
   const t = useT();
+  const lang = useLangStore((s) => s.lang);
 
   const selectedLidar = devices?.lidars.find((d) => d.id === selectedLidarId);
   const selectedCamera = devices?.cameras.find((d) => d.id === selectedCameraId);
@@ -98,11 +99,11 @@ export function CompletePage() {
         transition={{ duration: 0.6, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="mt-6 flex items-center gap-3 text-sm text-text-tertiary"
       >
-        {selectedLidar && <span>{selectedLidar.name}</span>}
+        {selectedLidar && <span>{selectedLidar.name[lang]}</span>}
         {selectedLidar && selectedCamera && (
           <span className="text-border-strong">·</span>
         )}
-        {selectedCamera && <span>{selectedCamera.name}</span>}
+        {selectedCamera && <span>{selectedCamera.name[lang]}</span>}
       </motion.div>
 
       {/* 按钮 */}

@@ -4,7 +4,7 @@ import { ErrorDisplay } from "@/components/ErrorDisplay";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { useWizardStore } from "@/store/wizardStore";
 import { api } from "@/utils/api";
-import { useT } from "@/i18n";
+import { useT, useLangStore } from "@/i18n";
 import { prefersReducedMotion } from "@/utils/performance";
 import type { Device, ApiError } from "@/types";
 
@@ -17,20 +17,13 @@ function DeviceSummary({
 }: {
   label: string;
   device: Device | null;
-  icon: "robot" | "lidar" | "camera" | "voice";
+  icon: "lidar" | "camera";
   index: number;
 }) {
   const reduced = prefersReducedMotion();
+  const lang = useLangStore((s) => s.lang);
 
   const icons = {
-    robot: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <rect x="5" y="7" width="14" height="14" rx="3" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="9" cy="12" r="1.5" fill="currentColor" />
-        <circle cx="15" cy="12" r="1.5" fill="currentColor" />
-        <path d="M12 3v4M9 16h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
     lidar: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
@@ -42,12 +35,6 @@ function DeviceSummary({
         <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.5" />
         <circle cx="12" cy="13" r="3.5" stroke="currentColor" strokeWidth="1.5" />
         <path d="M8 7l2-3h4l2 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-    voice: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   };
@@ -66,19 +53,19 @@ function DeviceSummary({
         <div>
           <p className="text-xs text-text-tertiary uppercase tracking-wider">{label}</p>
           {device && (
-            <p className="text-sm font-semibold text-text-primary">{device.name}</p>
+            <p className="text-sm font-semibold text-text-primary">{device.name[lang]}</p>
           )}
         </div>
       </div>
       {device && (
         <>
-          <p className="text-xs text-text-secondary mb-3">{device.brand}</p>
+          <p className="text-xs text-text-secondary mb-3">{device.brand[lang]}</p>
           <div className="grid grid-cols-2 gap-x-3 gap-y-1">
             {device.specs.slice(0, 4).map((spec) => (
-              <div key={spec.label}>
-                <span className="text-[10px] text-text-tertiary">{spec.label}</span>
+              <div key={spec.label.zh}>
+                <span className="text-[10px] text-text-tertiary">{spec.label[lang]}</span>
                 <span className="text-xs font-medium text-text-secondary block">
-                  {spec.value}
+                  {spec.value[lang]}
                 </span>
               </div>
             ))}
@@ -94,10 +81,8 @@ export function ConfirmPage() {
   const selectedLidarId = useWizardStore((s) => s.selectedLidarId);
   const selectedCameraId = useWizardStore((s) => s.selectedCameraId);
   const selectedVoiceId = useWizardStore((s) => s.selectedVoiceId);
-  const robotType = useWizardStore((s) => s.robotType);
   const setStep = useWizardStore((s) => s.setStep);
   const setInitialized = useWizardStore((s) => s.setInitialized);
-  const reduced = prefersReducedMotion();
   const t = useT();
 
   const [saving, setSaving] = useState(false);
@@ -174,75 +159,17 @@ export function ConfirmPage() {
         )}
       </AnimatePresence>
 
-      {/* 配置摘要 */}
+      {/* 配置摘要 — 仅显示雷达与相机 */}
       <div className="flex-1 flex flex-col items-center justify-center min-h-0 overflow-y-auto">
         <div className="w-full max-w-2xl space-y-4">
-          {/* 配置链 */}
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <DeviceSummary
-              label={t("robot")}
-              device={null}
-              icon="robot"
-              index={0}
-            />
-            {/* 箭头 */}
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-text-tertiary">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-
-          {/* 实际配置 — 用 robotType 替换上面的 null 设备摘要 */}
-          <div className="glass-panel p-5 rounded-2xl mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="5" y="7" width="14" height="14" rx="3" stroke="currentColor" strokeWidth="1.5" />
-                  <circle cx="9" cy="12" r="1.5" fill="currentColor" />
-                  <circle cx="15" cy="12" r="1.5" fill="currentColor" />
-                  <path d="M12 3v4M9 16h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-text-tertiary uppercase tracking-wider">{t("robot")}</p>
-                <p className="text-sm font-semibold text-text-primary">{robotType}</p>
-              </div>
-            </div>
-          </div>
-
           {/* 雷达 */}
           {selectedLidar && (
-            <div className="flex items-center gap-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-text-tertiary">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="flex-1">
-                <DeviceSummary label={t("lidar")} device={selectedLidar} icon="lidar" index={1} />
-              </div>
-            </div>
+            <DeviceSummary label={t("lidar")} device={selectedLidar} icon="lidar" index={0} />
           )}
 
           {/* 相机 */}
           {selectedCamera && (
-            <div className="flex items-center gap-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-text-tertiary">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="flex-1">
-                <DeviceSummary label={t("camera")} device={selectedCamera} icon="camera" index={2} />
-              </div>
-            </div>
-          )}
-
-          {/* 语音模块 */}
-          {selectedVoice && (
-            <div className="flex items-center gap-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-text-tertiary">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="flex-1">
-                <DeviceSummary label={t("voice")} device={selectedVoice} icon="voice" index={3} />
-              </div>
-            </div>
+            <DeviceSummary label={t("camera")} device={selectedCamera} icon="camera" index={1} />
           )}
         </div>
       </div>

@@ -1,5 +1,5 @@
 {
-  "ROBOT_TYPE": "ROSMASTER M1Pro",
+  "ROBOT_TYPE": "ROSMASTER A1Pro",
   "FIRST_SETUP": "true",
   "language": "zh",
   "linear_velocity_scale": 0.9894,

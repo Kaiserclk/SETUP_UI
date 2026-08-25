@@ -41,6 +41,7 @@ export function VoicePage() {
         onSelect={selectVoice}
         eyebrow={t("voiceEyebrow")}
         prompt={t("selectVoice")}
+        cameraElevation={0.55}
       />
     </div>
   );

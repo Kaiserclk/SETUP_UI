@@ -5,13 +5,13 @@ import { prefersReducedMotion } from "@/utils/performance";
 import type { WizardStep } from "@/types";
 
 /** 侧边导航节点定义（与 SU7 官网 HUD 风格一致，标签随语言切换） */
-const NAV_NODES: { step: WizardStep; labelKey: "welcome" | "navLidar" | "navCamera" | "navMachine" | "navBoard" | "navVoice" }[] = [
+const NAV_NODES: { step: WizardStep; labelKey: "welcome" | "navLidar" | "navCamera" | "navBoard" | "navVoice" | "navConfirm" }[] = [
   { step: "WELCOME", labelKey: "welcome" },
   { step: "LIDAR_SELECTION", labelKey: "navLidar" },
   { step: "CAMERA_SELECTION", labelKey: "navCamera" },
-  { step: "MACHINE", labelKey: "navMachine" },
   { step: "BASE_BOARD", labelKey: "navBoard" },
   { step: "VOICE_SELECTION", labelKey: "navVoice" },
+  { step: "CONFIRM", labelKey: "navConfirm" },
 ];
 
 /** 节点状态过渡 — 平滑、克制，无弹跳 */
@@ -29,12 +29,13 @@ export function SideNav() {
   const t = useT();
   const reduced = prefersReducedMotion();
 
-  /** 点击节点跳转（雷达未选择时禁止跳过雷达步骤） */
+  /** 点击节点跳转 — 雷达未选择时仅禁止跳过雷达步骤（雷达页及之前的节点仍可点击） */
   const handleClick = (target: WizardStep) => {
     if (target === step) return;
     const currentIdx = NAV_NODES.findIndex((n) => n.step === step);
     const targetIdx = NAV_NODES.findIndex((n) => n.step === target);
-    if (targetIdx > 0 && targetIdx > currentIdx && !selectedLidarId) return;
+    const lidarIdx = NAV_NODES.findIndex((n) => n.step === "LIDAR_SELECTION");
+    if (!selectedLidarId && targetIdx > lidarIdx) return;
     setStep(target, targetIdx > currentIdx ? "forward" : "backward");
   };
 

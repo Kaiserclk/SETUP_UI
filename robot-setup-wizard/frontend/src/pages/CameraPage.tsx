@@ -41,6 +41,9 @@ export function CameraPage() {
         onSelect={selectCamera}
         eyebrow={t("cameraEyebrow")}
         prompt={t("selectCamera")}
+        fitMargin={1.8}
+        cameraElevation={-0.35}
+        maxPolarAngle={Math.PI / 1.5}
       />
     </div>
   );

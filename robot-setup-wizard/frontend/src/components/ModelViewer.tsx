@@ -207,9 +207,12 @@ function ModelTransition({
 function AutoFitCamera({
   bounds,
   margin = 1.08,
+  elevation = 0.22,
 }: {
   bounds: THREE.Vector3 | null;
   margin?: number;
+  /** 相机仰角比例（y = dist * elevation，越大越偏向俯视斜视） */
+  elevation?: number;
 }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const controls = useThree((s) => s.controls) as {
@@ -218,6 +221,9 @@ function AutoFitCamera({
   } | null;
   const size = useThree((s) => s.size);
 
+  // 仅在模型加载/切换（bounds 变化）时重置视角。
+  // 不依赖 size：容器尺寸变化（如底部提示语出现/消失、窗口缩放）
+  // 不应打断用户已调整的旋转视角。
   useEffect(() => {
     if (!bounds) return;
     const aspect = size.width / Math.max(1, size.height);
@@ -229,12 +235,13 @@ function AutoFitCamera({
       6.5,
       Math.max(1.4, Math.max(w / (2 * tanHalf * aspect), h / (2 * tanHalf))),
     );
-    camera.position.set(0, dist * 0.22, dist);
+    camera.position.set(0, dist * elevation, dist);
     if (controls) {
       controls.minDistance = dist;
       controls.update();
     }
-  }, [bounds, size, camera, controls]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bounds, camera, controls, margin, elevation]);
 
   return null;
 }
@@ -368,6 +375,10 @@ interface ModelViewerProps {
   autoFit?: boolean;
   /** autoFit 边距系数（越大模型初始显示越小，默认 1.08） */
   fitMargin?: number;
+  /** autoFit 相机仰角比例（越大越偏向俯视斜视，默认 0.22；负值为仰视） */
+  cameraElevation?: number;
+  /** 轨道控制器最大极角（允许向下 orbit 的范围，默认 Math.PI / 1.8） */
+  maxPolarAngle?: number;
   /** 子元素（如自定义 overlay） */
   children?: ReactNode;
 }
@@ -382,6 +393,8 @@ export function ModelViewer({
   minDistance = 2.5,
   autoFit = false,
   fitMargin = 1.08,
+  cameraElevation = 0.22,
+  maxPolarAngle = Math.PI / 1.8,
   children,
 }: ModelViewerProps) {
   const sceneConfig = getSceneConfig();
@@ -443,7 +456,9 @@ export function ModelViewer({
           />
         </Suspense>
 
-        {autoFit && <AutoFitCamera bounds={bounds} margin={fitMargin} />}
+        {autoFit && (
+          <AutoFitCamera bounds={bounds} margin={fitMargin} elevation={cameraElevation} />
+        )}
 
         <OrbitControls
           makeDefault
@@ -456,7 +471,7 @@ export function ModelViewer({
           enableDamping
           dampingFactor={0.05}
           minPolarAngle={Math.PI / 6}
-          maxPolarAngle={Math.PI / 1.8}
+          maxPolarAngle={maxPolarAngle}
         />
       </Canvas>
       {children}

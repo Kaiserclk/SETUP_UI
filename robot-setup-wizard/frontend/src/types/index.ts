@@ -1,15 +1,21 @@
-/** 设备规格项 */
-export interface DeviceSpec {
-  label: string;
-  value: string;
+/** 设备规格项（中英文） */
+export interface LText {
+  zh: string;
+  en: string;
 }
 
-/** 设备模型（雷达 / 相机 / 语音模块通用） */
+/** 设备规格项 */
+export interface DeviceSpec {
+  label: LText;
+  value: LText;
+}
+
+/** 设备模型（雷达 / 相机 / 语音模块 / 控制板通用） */
 export interface Device {
   id: string;
-  name: string;
-  brand: string;
-  description: string;
+  name: LText;
+  brand: LText;
+  description: LText;
   modelPath: string;
   previewPath?: string;
   port: string;
@@ -66,7 +72,6 @@ export type WizardStep =
   | "WELCOME"
   | "LIDAR_SELECTION"
   | "CAMERA_SELECTION"
-  | "MACHINE"
   | "BASE_BOARD"
   | "VOICE_SELECTION"
   | "CONFIRM"

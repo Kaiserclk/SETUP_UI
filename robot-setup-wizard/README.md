@@ -4,7 +4,7 @@
 
 ## 功能概览
 
-- 欢迎页 — 3D 模型展示 + 品牌入口
+- 欢迎页 — 产品图片展示 + 品牌入口
 - 激光雷达选择 — 3D 模型实时切换 + 设备卡片联动
 - 相机选择 — 同雷达页交互逻辑
 - 语音模块选择 — 同雷达页交互逻辑
@@ -216,13 +216,13 @@ GET /api/info
   "lidars": [
     {
       "id": "new_lidar",
-      "name": "New LiDAR",
-      "brand": "Manufacturer",
-      "description": "描述",
+      "name": { "zh": "新雷达", "en": "New LiDAR" },
+      "brand": { "zh": "厂商", "en": "Manufacturer" },
+      "description": { "zh": "描述", "en": "Description" },
       "modelPath": "/assets/new_lidar.glb",
       "port": "/dev/new_lidar",
       "specs": [
-        { "label": "参数", "value": "值" }
+        { "label": { "zh": "参数", "en": "Spec" }, "value": { "zh": "值", "en": "Value" } }
       ]
     }
   ]
@@ -246,20 +246,24 @@ GET /api/info
 
 ## 替换 3D 模型
 
-### 欢迎页机器人模型
+### 欢迎页产品图片
 
-当前使用 Three.js 几何体作为占位。替换为真实模型：
+欢迎页根据机器人型号（`ROBOT_TYPE`）自动切换产品图片：含 `A1` → `ROSMASTERA1PRO.webp`，其余 → `ROSMASTERM1PRO.webp`。
 
-1. 将机器人 GLB 放入 `backend/assets/robot.glb`
-2. 修改 `src/components/RobotPlaceholder.tsx`，用 `ModelViewer` 替换占位几何体：
+图片位于 `backend/assets/`（通过 `/models` 路径访问），由同目录透明底 PNG 缩放生成 WebP 以优化首屏加载：
 
-```tsx
-import { ModelViewer } from "@/components/ModelViewer";
-
-export function RobotPlaceholder({ className }) {
-  return <ModelViewer modelPath="/assets/robot.glb" className={className} />;
-}
+```bash
+python3 -c "
+from PIL import Image
+for name in ['ROSMASTERA1PRO','ROSMASTERM1PRO']:
+    im = Image.open(f'{name}.png').convert('RGBA')
+    w, h = im.size
+    im2 = im.resize((int(w*1600/h), 1600), Image.LANCZOS)
+    im2.save(f'{name}.webp', 'WEBP', quality=88, method=6)
+"
 ```
+
+替换产品图时：更新透明底 PNG 后重新生成 WebP，或直接替换同名的 `.webp` 文件。
 
 ### 设备模型
 
@@ -269,8 +273,9 @@ GLB 文件路径在 `devices.json` 的 `modelPath` 字段配置，直接替换�
 
 | 按键 | 功能 |
 |---|---|
-| `→` / `Enter` | 下一步 |
+| `→` | 下一步 |
 | `←` | 返回上一步 |
+| `Enter` | 确认页确认并保存 |
 | 鼠标拖拽 | 旋转 3D 模型 |
 | 鼠标滚轮 | 缩放 3D 模型 |
 

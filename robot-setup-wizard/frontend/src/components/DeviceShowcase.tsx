@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ModelViewer, preloadModel } from "@/components/ModelViewer";
-import { useT } from "@/i18n";
+import { useT, useLangStore } from "@/i18n";
 import type { Device } from "@/types";
 import { prefersReducedMotion } from "@/utils/performance";
 
@@ -13,6 +13,12 @@ interface DeviceShowcaseProps {
   eyebrow: string;
   /** 页面最上方白色提示，如 "请选择您的雷达型号" */
   prompt: string;
+  /** autoFit 边距系数（越大模型初始显示越小，默认 1.45） */
+  fitMargin?: number;
+  /** 相机初始仰角比例（越大越偏向俯视斜视，默认 0.22；负值为仰视） */
+  cameraElevation?: number;
+  /** 轨道控制器最大极角（仰视视角需放宽，默认 Math.PI / 1.8） */
+  maxPolarAngle?: number;
 }
 
 /**
@@ -27,9 +33,13 @@ export function DeviceShowcase({
   onSelect,
   eyebrow,
   prompt,
+  fitMargin = 1.45,
+  cameraElevation = 0.22,
+  maxPolarAngle = Math.PI / 1.8,
 }: DeviceShowcaseProps) {
   const reduced = prefersReducedMotion();
   const t = useT();
+  const lang = useLangStore((s) => s.lang);
   const [hintVisible, setHintVisible] = useState(false);
   const hintTimer = useRef<number | null>(null);
 
@@ -79,27 +89,27 @@ export function DeviceShowcase({
             className="mt-6 flex flex-col items-center text-center"
           >
             <p className="text-xs text-text-secondary/80 tracking-[0.3em]">
-              {eyebrow} · {hero?.label}
+              {eyebrow} · {hero?.label[lang]}
             </p>
             <p className="mt-2 font-misans text-3xl md:text-[40px] text-accent leading-none">
-              {hero?.value}
+              {hero?.value[lang]}
             </p>
             <p className="mt-3 font-misans text-base md:text-lg text-white">
-              {device.name}
+              {device.name[lang]}
             </p>
             <p className="mt-2 text-sm text-text-secondary max-w-xl">
-              {device.description}
+              {device.description[lang]}
             </p>
 
             {/* 次要参数行 */}
             <div className="mt-4 flex items-center gap-8">
               {restSpecs.map((spec) => (
-                <div key={spec.label} className="flex flex-col items-center gap-1">
+                <div key={spec.label.zh} className="flex flex-col items-center gap-1">
                   <span className="text-[10px] text-text-tertiary tracking-wider">
-                    {spec.label}
+                    {spec.label[lang]}
                   </span>
                   <span className="text-xs font-medium text-text-primary font-mono">
-                    {spec.value}
+                    {spec.value[lang]}
                   </span>
                 </div>
               ))}
@@ -115,7 +125,9 @@ export function DeviceShowcase({
           className="w-full h-full"
           autoRotate={true}
           autoFit={true}
-          fitMargin={1.45}
+          fitMargin={fitMargin}
+          cameraElevation={cameraElevation}
+          maxPolarAngle={maxPolarAngle}
         />
       </div>
 
@@ -154,7 +166,7 @@ export function DeviceShowcase({
                   ${active ? "text-white" : "text-text-tertiary group-hover:text-text-secondary"}
                 `}
               >
-                {d.name}
+                {d.name[lang]}
               </span>
             </button>
           );

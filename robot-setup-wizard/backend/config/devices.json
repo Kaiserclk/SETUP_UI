@@ -2,98 +2,116 @@
   "lidars": [
     {
       "id": "c1",
-      "name": "RPLIDAR C1",
-      "brand": "Slamtec 思岚",
-      "description": "2D 激光雷达，360°全向扫描，10米测距范围",
+      "name": { "zh": "RPLIDAR C1", "en": "RPLIDAR C1" },
+      "brand": { "zh": "Slamtec 思岚", "en": "Slamtec" },
+      "description": {
+        "zh": "2D 激光雷达,TOF测距,12米测距范围",
+        "en": "2D LiDAR, ToF ranging, 12 m ranging range"
+      },
       "modelPath": "/models/C1_lidar.glb",
       "previewPath": "/previews/C1_preview.png",
       "port": "/dev/rplidar",
       "specs": [
-        { "label": "扫描范围", "value": "360°" },
-        { "label": "测距距离", "value": "10 m" },
-        { "label": "采样率", "value": "5,000 pts/s" },
-        { "label": "角分辨率", "value": "0.8°" }
+        { "label": { "zh": "扫描范围", "en": "Scan Range" }, "value": { "zh": "360°", "en": "360°" } },
+        { "label": { "zh": "测距距离", "en": "Ranging" }, "value": { "zh": "0.05—12 m", "en": "0.05-12 m" } },
+        { "label": { "zh": "采样率", "en": "Sample Rate" }, "value": { "zh": "5000 pts/s", "en": "5000 pts/s" } },
+        { "label": { "zh": "角分辨率", "en": "Angular Res." }, "value": { "zh": "0.72°", "en": "0.72°" } }
       ]
     },
     {
       "id": "tmini",
-      "name": "T-mini Plus",
-      "brand": "3DENT",
-      "description": "固态激光雷达，360°扫描，70米测距范围",
+      "name": { "zh": "T-mini Plus", "en": "T-mini Plus" },
+      "brand": { "zh": "EAI", "en": "EAI" },
+      "description": {
+        "zh": "2D 激光雷达,TOF测距,12米测距范围",
+        "en": "2D LiDAR, ToF ranging, 12 m ranging range"
+      },
       "modelPath": "/models/T-mini_Plus.glb",
       "previewPath": "/previews/T-mini_Plus_preview.png",
       "port": "/dev/lidar",
       "specs": [
-        { "label": "扫描范围", "value": "360°" },
-        { "label": "测距距离", "value": "70 m" },
-        { "label": "采样率", "value": "20,000 pts/s" },
-        { "label": "线数", "value": "16 线" }
+        { "label": { "zh": "扫描范围", "en": "Scan Range" }, "value": { "zh": "360°", "en": "360°" } },
+        { "label": { "zh": "测距距离", "en": "Ranging" }, "value": { "zh": "0.05—12 m", "en": "0.05-12 m" } },
+        { "label": { "zh": "采样率", "en": "Sample Rate" }, "value": { "zh": "4000 pts/s", "en": "4000 pts/s" } },
+        { "label": { "zh": "角分辨率", "en": "Angular Res." }, "value": { "zh": "0.54°", "en": "0.54°" } }
       ]
     }
   ],
   "cameras": [
     {
       "id": "nuwa",
-      "name": "NUWA HP60C",
-      "brand": "AnshiJiang 安思疆",
-      "description": "3D 结构光深度相机，60fps实时感知",
+      "name": { "zh": "NUWA HP60C", "en": "NUWA HP60C" },
+      "brand": { "zh": "安思疆", "en": "AnshiJiang" },
+      "description": {
+        "zh": "3D 结构光深度相机,25fps实时感知",
+        "en": "3D structured-light depth camera, 25 fps real-time perception"
+      },
       "modelPath": "/models/NUWA-HP60C.glb",
       "previewPath": "/previews/NUWA-HP60C_preview.png",
       "port": "/dev/video0",
       "specs": [
-        { "label": "分辨率", "value": "1280×800" },
-        { "label": "帧率", "value": "60 fps" },
-        { "label": "深度范围", "value": "0.3 - 2.0 m" },
-        { "label": "视场角", "value": "65°" }
+        { "label": { "zh": "分辨率", "en": "Resolution" }, "value": { "zh": "640*480", "en": "640*480" } },
+        { "label": { "zh": "帧率", "en": "Frame Rate" }, "value": { "zh": "25 fps", "en": "25 fps" } },
+        { "label": { "zh": "深度范围", "en": "Depth Range" }, "value": { "zh": "0.2 - 4.0 m", "en": "0.2-4.0 m" } },
+        { "label": { "zh": "视场角", "en": "FOV" }, "value": { "zh": "66.1 * 40.2°", "en": "66.1*40.2°" } }
       ]
     },
     {
       "id": "usb",
-      "name": "USB Camera",
-      "brand": "Generic",
-      "description": "200万像素高清 USB 相机",
+      "name": { "zh": "USB Camera", "en": "USB Camera" },
+      "brand": { "zh": "Generic", "en": "Generic" },
+      "description": {
+        "zh": "200万像素高清 USB 相机",
+        "en": "2 MP HD USB camera"
+      },
       "modelPath": "/models/usb_camera.glb",
       "previewPath": "/previews/usb_camera_preview.png",
       "port": "/dev/video0",
       "specs": [
-        { "label": "分辨率", "value": "1920×1080" },
-        { "label": "像素", "value": "200 万" },
-        { "label": "接口", "value": "USB 2.0" },
-        { "label": "帧率", "value": "30 fps" }
+        { "label": { "zh": "分辨率", "en": "Resolution" }, "value": { "zh": "1920×1080 (max)", "en": "1920×1080 (max)" } },
+        { "label": { "zh": "像素", "en": "Pixels" }, "value": { "zh": "200 W", "en": "2 MP" } },
+        { "label": { "zh": "视场角", "en": "FOV" }, "value": { "zh": "148°", "en": "148°" } },
+        { "label": { "zh": "帧率", "en": "Frame Rate" }, "value": { "zh": "30 fps", "en": "30 fps" } }
       ]
     }
   ],
   "voices": [
     {
       "id": "voice_module",
-      "name": "Voice Module",
-      "brand": "ROSMASTER",
-      "description": "远场语音交互模块，支持语音唤醒、在线/离线语音识别与语音播报",
+      "name": { "zh": "AI大模型语音模块", "en": "AI LLM Voice Module" },
+      "brand": { "zh": "Yahboom Technology", "en": "Yahboom Technology" },
+      "description": {
+        "zh": "离线语音唤醒、内置回声消除、语音播报",
+        "en": "Offline voice wake-up, built-in echo cancellation, voice playback"
+      },
       "modelPath": "/models/VoiceModule.glb",
       "previewPath": "/previews/VoiceModule_preview.png",
       "port": "/dev/myspeech",
       "specs": [
-        { "label": "唤醒距离", "value": "≤5 m" },
-        { "label": "麦克风阵列", "value": "4 麦环阵" },
-        { "label": "接口", "value": "USB" },
-        { "label": "放声", "value": "内置扬声器" }
+        { "label": { "zh": "唤醒距离", "en": "Wake-up Dist." }, "value": { "zh": " 5 m(max)", "en": "5 m (max)" } },
+        { "label": { "zh": "灵敏度", "en": "Sensitivity" }, "value": { "zh": "-38 dBV/Pa", "en": "-38 dBV/Pa" } },
+        { "label": { "zh": "信噪比", "en": "SNR" }, "value": { "zh": "64 dB", "en": "64 dB" } },
+        { "label": { "zh": "咪头数量", "en": "Mic Count" }, "value": { "zh": "2", "en": "2" } }
       ]
     }
   ],
   "boards": [
     {
       "id": "base_board",
-      "name": "Base Board",
-      "brand": "ROSMASTER",
-      "description": "底盘控制核心板，负责底盘电机与机械臂驱动控制，实时提供 IMU 姿态与编码器数据",
+      "name": { "zh": "ROS 机器人控制板", "en": "ROS Robot Control Board" },
+      "brand": { "zh": "Yahboom Technology", "en": "Yahboom Technology" },
+      "description": {
+        "zh": "板载STM32F103RCT6, 4路电机驱动控制, 9轴IMU传感器",
+        "en": "Onboard STM32F103RCT6, 4-channel motor drive, 9-axis IMU sensor"
+      },
       "modelPath": "/models/BaseBoard.glb",
       "previewPath": "/previews/BaseBoard_preview.png",
       "port": "/dev/myserial",
       "specs": [
-        { "label": "驱动控制", "value": "底盘 · 机械臂" },
-        { "label": "IMU", "value": "100 Hz" },
-        { "label": "编码器", "value": "4 通道" },
-        { "label": "接口", "value": "UART" }
+        { "label": { "zh": "IMU", "en": "IMU" }, "value": { "zh": "ICM-20948", "en": "ICM-20948" } },
+        { "label": { "zh": "通信波特率", "en": "Baud Rate" }, "value": { "zh": "115200bps", "en": "115200bps" } },
+        { "label": { "zh": "尺寸", "en": "Size" }, "value": { "zh": "85*56mm", "en": "85*56mm" } },
+        { "label": { "zh": "通信接口", "en": "Interface" }, "value": { "zh": "UART、CAN、SBUS", "en": "UART, CAN, SBUS" } }
       ]
     }
   ]
